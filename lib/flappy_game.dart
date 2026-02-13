@@ -59,64 +59,82 @@ class FlappyGame extends FlameGame with TapDetector {
       Paint()..color = const Color.fromARGB(255, 45, 65, 100),
     );
 
-    //bird
-    canvas.drawOval(
-      Rect.fromLTWH(40, birdY, 40, 30),
-      Paint()..color = const Color.fromARGB(255, 255, 193, 59),
+    //Winnie the Pooh head
+    // kepala utama
+    canvas.drawCircle(
+      Offset(60, birdY + 20),
+      20,
+      Paint()..color = const Color.fromARGB(255, 230, 180, 100),
     );
     
-    //mata
+    // telinga kiri
     canvas.drawCircle(
-      Offset(70, birdY + 10),
-      4,
-      Paint()..color = Colors.white,
+      Offset(42, birdY + 5),
+      8,
+      Paint()..color = const Color.fromARGB(255, 230, 180, 100),
     );
+    
+    // telinga kanan
     canvas.drawCircle(
-      Offset(72, birdY + 8),
+      Offset(78, birdY + 5),
+      8,
+      Paint()..color = const Color.fromARGB(255, 230, 180, 100),
+    );
+    
+    // mata kiri
+    canvas.drawCircle(
+      Offset(52, birdY + 15),
+      3,
+      Paint()..color = Colors.black,
+    );
+    
+    // mata kanan
+    canvas.drawCircle(
+      Offset(68, birdY + 15),
+      3,
+      Paint()..color = Colors.black,
+    );
+    
+    // hidung (snout)
+    canvas.drawOval(
+      Rect.fromLTWH(54, birdY + 22, 12, 10),
+      Paint()..color = const Color.fromARGB(255, 180, 140, 80),
+    );
+    
+    // lubang hidung kiri
+    canvas.drawCircle(
+      Offset(58, birdY + 26),
       2,
       Paint()..color = Colors.black,
     );
     
-    //paruh
-    var beak = Path();
-    beak.moveTo(74, birdY + 12);
-    beak.lineTo(84, birdY + 15);
-    beak.lineTo(74, birdY + 18);
-    beak.close();
-    canvas.drawPath(
-      beak,
-      Paint()..color = Colors.orange,
-    );
-    
-    //sayap
-    canvas.drawArc(
-      Rect.fromLTWH(45, birdY + 15, 15, 12),
-      0,
-      3.14,
-      true,
-      Paint()..color = const Color.fromARGB(255, 230, 160, 40),
+    // lubang hidung kanan
+    canvas.drawCircle(
+      Offset(62, birdY + 26),
+      2,
+      Paint()..color = Colors.black,
     );
 
     //pipe atas
     canvas.drawRect(
       Rect.fromLTWH(pipeX, 0, 60, pipeHeight),
-      Paint()..color = const Color.fromARGB(255, 61, 38, 18),
+      Paint()..color = Colors.yellow,
     );
     //pinggiran pipe atas
     canvas.drawRect(
       Rect.fromLTWH(pipeX - 5, pipeHeight - 20, 70, 20),
-      Paint()..color = const Color.fromARGB(255, 61, 38, 18),
+      Paint()..color = Colors.yellow,
     );
 
     //pipe bawah
     canvas.drawRect(
       Rect.fromLTWH(pipeX, pipeHeight + pipeGap, 60, size.y),
-      Paint()..color = const Color.fromARGB(255, 61, 38, 18),
+      Paint()..color = Colors.yellow,
     );
     //pinggiran pipe bawah
     canvas.drawRect(
       Rect.fromLTWH(pipeX - 5, pipeHeight + pipeGap, 70, 20),
-      Paint()..color = const Color.fromARGB(255, 61, 38, 18),
+      Paint()..color = Colors.yellow,
     );
 
     //score
